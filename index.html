@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="The Anti-Procrastination Playbook + Bonus: 14-Day Anti-Procrastination Sprint. Stop delaying and start taking consistent action with a science-based, practical system." />
+  <title>The Anti-Procrastination Playbook — Stop Delaying. Start Doing.</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --soft: rgba(255,255,255,.12);
+      --line: rgba(255,255,255,.16);
+      --accent: #22c55e;
+      --accent2:#38bdf8;
+      --danger:#fb7185;
+      --warn:#fbbf24;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 5%, rgba(56,189,248,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(34,197,94,.16), transparent 60%),
+        radial-gradient(800px 500px at 50% 90%, rgba(251,113,133,.14), transparent 60%),
+        linear-gradient(180deg, #060a13 0%, #0b1220 55%, #070b14 100%);
+      line-height: 1.55;
+      letter-spacing: 0.1px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus, button:focus { outline: 3px solid rgba(56,189,248,.6); outline-offset: 3px; border-radius: 10px; }
+
+    .wrap{ width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+    .grid{ display: grid; gap: 18px; }
+    .two{ grid-template-columns: 1.15fr .85fr; }
+    @media (max-width: 920px){ .two{ grid-template-columns: 1fr; } }
+
+    header{
+      position: relative;
+      padding: 26px 0 18px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 26px rgba(0,0,0,.25);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .logoMark{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56,189,248,.9), rgba(34,197,94,.9));
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    }
+    .brandTitle{
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .4px;
+      opacity: .95;
+    }
+    .brandSub{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .dot{
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.12);
+    }
+
+    .hero{
+      padding: 22px 0 34px;
+    }
+    .card{
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .heroInner{
+      padding: 22px;
+    }
+    @media (min-width: 920px){ .heroInner{ padding: 30px; } }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .eyebrow strong{ color: var(--text); }
+    h1{
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.6px;
+    }
+    .lead{
+      font-size: clamp(16px, 1.5vw, 19px);
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+
+    .bullets{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px 14px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      margin: 16px 0 18px;
+    }
+    @media (max-width: 640px){ .bullets{ grid-template-columns: 1fr; } }
+    .bullets li{
+      list-style: none;
+      margin: 0;
+      padding-left: 28px;
+      position: relative;
+      color: rgba(255,255,255,.86);
+      font-size: 14.5px;
+    }
+    .bullets li::before{
+      content: "✓";
+      position:absolute;
+      left: 0;
+      top: 0;
+      width: 20px; height: 20px;
+      border-radius: 7px;
+      display:grid;
+      place-items:center;
+      background: rgba(34,197,94,.18);
+      border: 1px solid rgba(34,197,94,.35);
+      color: #c7f9d4;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .ctaRow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items:center;
+      margin-top: 18px;
+    }
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(56,189,248,.85));
+      color: #071013;
+      font-weight: 900;
+      letter-spacing: .2px;
+      box-shadow: 0 16px 36px rgba(34,197,94,.22);
+      min-width: 240px;
+      text-align:center;
+      transition: transform .12s ease, filter .12s ease;
+      cursor: pointer;
+    }
+    .cta:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+    .cta small{ font-weight: 700; opacity: .9; }
+    .ctaSecondary{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 800;
+      min-width: 220px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.24);
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .ctaSecondary:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
+
+    .fine{
+      color: rgba(255,255,255,.66);
+      font-size: 12.5px;
+      margin: 10px 0 0;
+    }
+
+    .placeholder{
+      width: 100%;
+      min-height: 320px;
+      border-radius: var(--radius2);
+      border: 2px dashed rgba(255,255,255,.28);
+      background: rgba(255,255,255,.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 18px;
+      color: rgba(255,255,255,.72);
+      font-weight: 800;
+      letter-spacing: .2px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+    .placeholder small{
+      display:block;
+      font-weight: 700;
+      color: rgba(255,255,255,.58);
+      margin-top: 8px;
+      letter-spacing: 0;
+    }
+    .phShort{ min-height: 190px; }
+    .phTiny{ min-height: 110px; border-radius: var(--radius); }
+
+    .section{
+      padding: 26px 0;
+    }
+    .sectionTitle{
+      font-size: clamp(22px, 2.4vw, 34px);
+      letter-spacing: -0.4px;
+      margin: 0 0 10px;
+    }
+    .sectionSub{
+      color: var(--muted);
+      margin: 0 0 16px;
+      max-width: 75ch;
+    }
+
+    .panel{
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      border-radius: var(--radius2);
+      padding: 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,.24);
+    }
+    @media (min-width: 920px){ .panel{ padding: 22px; } }
+    .kicker{
+      display:inline-block;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.64);
+      margin-bottom: 8px;
+    }
+
+    .callout{
+      border-left: 4px solid rgba(56,189,248,.8);
+      padding: 12px 14px;
+      background: rgba(56,189,248,.08);
+      border-radius: 14px;
+      color: rgba(255,255,255,.86);
+      margin: 14px 0 0;
+    }
+
+    .dangerBox{
+      border-left: 4px solid rgba(251,113,133,.95);
+      background: rgba(251,113,133,.09);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid rgba(251,113,133,.22);
+      margin-top: 14px;
+    }
+    .dangerBox strong{ color: #ffd0d7; }
+
+    .steps{
+      display:grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .step{
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.14);
+    }
+    .num{
+      width: 34px; height: 34px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      background: rgba(34,197,94,.18);
+      border: 1px solid rgba(34,197,94,.35);
+      color: #c7f9d4;
+      flex: 0 0 auto;
+    }
+    .step h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    .step p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .testimonials{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+    @media (max-width: 980px){ .testimonials{ grid-template-columns: 1fr; } }
+    .tCard{
+      border-radius: var(--radius2);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tTop{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+    }
+    .avatarPH{
+      width: 62px; height: 62px;
+      border-radius: 18px;
+      border: 2px dashed rgba(255,255,255,.28);
+      background: rgba(255,255,255,.04);
+      display:grid;
+      place-items:center;
+      color: rgba(255,255,255,.7);
+      font-weight: 900;
+      font-size: 12px;
+      text-align:center;
+      padding: 8px;
+      flex: 0 0 auto;
+    }
+    .tName{
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: -0.2px;
+    }
+    .tMeta{
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .tQuote{
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      font-size: 14.5px;
+    }
+    .stars{ color: rgba(251,191,36,.92); letter-spacing: 1px; font-size: 14px; }
+
+    .offerGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px){ .offerGrid{ grid-template-columns: 1fr; } }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.12);
+    }
+    th, td{
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th{
+      text-align: left;
+      font-weight: 900;
+      background: rgba(255,255,255,.06);
+    }
+    td:nth-child(2), th:nth-child(2){
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 900;
+    }
+    tr:last-child td{ border-bottom: 0; }
+
+    .badgeRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .badge span{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: var(--accent2);
+      box-shadow: 0 0 0 6px rgba(56,189,248,.12);
+    }
+
+    .guarantee{
+      border: 1px solid rgba(34,197,94,.25);
+      background: rgba(34,197,94,.08);
+      border-radius: var(--radius2);
+      padding: 16px;
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+      box-shadow: 0 14px 34px rgba(0,0,0,.22);
+    }
+    .seal{
+      width: 54px; height: 54px;
+      border-radius: 22px;
+      display:grid;
+      place-items:center;
+      background: rgba(34,197,94,.18);
+      border: 1px solid rgba(34,197,94,.35);
+      font-weight: 1000;
+      color: #c7f9d4;
+      flex: 0 0 auto;
+    }
+    .guarantee h3{ margin: 0 0 6px; font-size: 16px; }
+    .guarantee p{ margin: 0; color: var(--muted); font-size: 14px; }
+
+    .urgencyBar{
+      border-radius: 18px;
+      border: 1px solid rgba(251,191,36,.28);
+      background: rgba(251,191,36,.10);
+      padding: 14px 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+      justify-content: space-between;
+      margin: 16px 0 0;
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+    }
+    .urgencyLeft{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 240px;
+    }
+    .spark{
+      width: 38px; height: 38px;
+      border-radius: 16px;
+      display:grid;
+      place-items:center;
+      background: rgba(251,191,36,.18);
+      border: 1px solid rgba(251,191,36,.35);
+      color: #ffe9b3;
+      font-weight: 1000;
+    }
+    .urgencyText{
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      font-size: 13.5px;
+    }
+    .urgencyText strong{ color: #fff0c2; }
+
+    .faq{
+      display:grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    details{
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.18);
+    }
+    summary{
+      cursor: pointer;
+      font-weight: 900;
+      letter-spacing: -0.15px;
+      list-style: none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    details p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer{
+      padding: 28px 0 36px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      margin-top: 18px;
+      color: rgba(255,255,255,.62);
+      font-size: 12.5px;
+    }
+    .footerGrid{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items:center;
+    }
+    @media (max-width: 720px){ .footerGrid{ grid-template-columns: 1fr; } }
+    .miniLinks{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      justify-content:flex-end;
+    }
+    @media (max-width: 720px){ .miniLinks{ justify-content:flex-start; } }
+    .miniLinks a{
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.72);
+    }
+
+    .sr-only{
+      position:absolute;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+  </style>
+</head>
+
+<body>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="wrap">
+      <div class="topbar" role="navigation" aria-label="Top navigation">
+        <div class="brand" aria-label="Brand">
+          <div class="logoMark" aria-hidden="true"></div>
+          <div>
+            <div class="brandTitle">The Anti-Procrastination Playbook</div>
+            <div class="brandSub">Science-based. Practical. Built for real life.</div>
+          </div>
+        </div>
+
+        <div class="pill" aria-label="Offer highlight">
+          <span class="dot" aria-hidden="true"></span>
+          Bonus Included: <strong>14-Day Anti-Procrastination Sprint</strong>
+        </div>
+
+        <a class="pill" href="#offer" aria-label="Jump to offer section">See the Offer →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO / PROBLEM (Identification + empathy) -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="card heroInner">
+          <div class="grid two" style="align-items:start;">
+            <div>
+              <div class="eyebrow">
+                <span aria-hidden="true">🧠</span>
+                If you keep saying <strong>"I’ll do it later"</strong>… this is for you.
+              </div>
+
+              <h1>Stop Delaying the Things That Matter.<br />Start Taking Action—Consistently.</h1>
+
+              <p class="lead">
+                You’re not lazy. You’re not “broken.” You’re dealing with a predictable, science-backed pattern that
+                hijacks motivation and creates a loop of stress, guilt, and last-minute panic.
+              </p>
+
+              <ul class="bullets" aria-label="Common procrastination experiences">
+                <li>You overthink the first step and end up doing nothing.</li>
+                <li>You wait to “feel ready” and the deadline gets closer.</li>
+                <li>You start strong… then disappear for days or weeks.</li>
+                <li>You stay busy with small tasks to avoid the important one.</li>
+                <li>You know what to do, but can’t make yourself do it.</li>
+                <li>You feel behind, overwhelmed, and frustrated with yourself.</li>
+              </ul>
+
+              <div class="ctaRow">
+                <a class="cta" href="#checkout" aria-label="Get The Anti-Procrastination Playbook now">
+                  Get the Playbook + Bonus <small>(Instant Access)</small> →
+                </a>
+                <a class="ctaSecondary" href="#proof" aria-label="See proof and testimonials">
+                  Show Me Proof →
+                </a>
+              </div>
+              <p class="fine">
+                No fluff. No “just be disciplined” lectures. Simple steps you can use today—even if you’re tired, busy, or overwhelmed.
+              </p>
+            </div>
+
+            <div>
+              <div class="placeholder" role="img" aria-label="Image placeholder for ebook cover and mockup">
+                Ebook Cover + Mockup Placeholder
+                <small>Replace with: “Ebook cover”, “Device mockup”, “Workbook preview”</small>
+              </div>
+
+              <div class="urgencyBar" aria-label="Urgency and bonus availability">
+                <div class="urgencyLeft">
+                  <div class="spark" aria-hidden="true">⚡</div>
+                  <p class="urgencyText">
+                    <strong>Limited-time bonus:</strong> The 14-Day Sprint is included for new customers until this offer window ends.
+                  </p>
+                </div>
+                <a class="pill" href="#bonus" aria-label="Jump to bonus section">See Bonus Details →</a>
+              </div>
+
+              <div class="dangerBox" aria-label="Problem agitation quick reality check">
+                <strong>Quick reality check:</strong> The longer you delay, the more the task grows in your head—until it feels “too big” to start.
+                That’s not a personality flaw. It’s a pattern. And patterns can be changed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGITATION (Consequences + frustrations) -->
+    <section class="section" aria-labelledby="agitation-title">
+      <div class="wrap">
+        <div class="grid two">
+          <div class="panel">
+            <span class="kicker">The Real Cost</span>
+            <h2 class="sectionTitle" id="agitation-title">Procrastination Isn’t Just a “Time Problem.” It’s a Life Drain.</h2>
+            <p class="sectionSub">
+              It quietly steals your confidence—one unfinished promise at a time. Here’s what it tends to create when it becomes a habit:
+            </p>
+
+            <div class="steps" aria-label="Agitation points and consequences">
+              <div class="step">
+                <div class="num" aria-hidden="true">1</div>
+                <div>
+                  <h3>You carry the task everywhere (even when you’re not doing it).</h3>
+                  <p>It sits in the back of your mind and adds stress to everything—work, relationships, sleep, self-talk.</p>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="num" aria-hidden="true">2</div>
+                <div>
+                  <h3>Your standards rise… and your actions shrink.</h3>
+                  <p>The “perfect plan” becomes an excuse not to begin. So the project stalls. Again.</p>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="num" aria-hidden="true">3</div>
+                <div>
+                  <h3>You get trapped in last-minute chaos.</h3>
+                  <p>Rushing creates lower quality, more anxiety, and a feeling that you’re always behind—no matter how hard you try.</p>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="num" aria-hidden="true">4</div>
+                <div>
+                  <h3>You start believing a painful story.</h3>
+                  <p>“Maybe I’m just not the type of person who follows through.” That story is the most expensive part.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout" role="note" aria-label="Empathy callout">
+              <strong>And here’s the truth:</strong> If you’ve tried “motivation hacks” and they didn’t stick, it’s not because you failed.
+              It’s because you were using tools that don’t match how procrastination actually works.
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">What’s Really Happening</span>
+            <h2 class="sectionTitle">You Don’t Need More Willpower. You Need a Better System.</h2>
+            <p class="sectionSub">
+              Procrastination often shows up when your brain associates a task with discomfort—uncertainty, boredom, fear of judgment, or overwhelm.
+              So it tries to protect you… by avoiding.
+            </p>
+
+            <ul class="bullets" aria-label="Why procrastination happens">
+              <li>Tasks feel unclear → your brain delays to avoid uncertainty.</li>
+              <li>The work feels “too big” → you freeze instead of starting.</li>
+              <li>You fear messing up → you wait for perfect conditions.</li>
+              <li>You’re mentally tired → you choose quick dopamine instead.</li>
+              <li>You’re isolated → no accountability, no momentum.</li>
+              <li>Your environment triggers distraction → and you blame yourself.</li>
+            </ul>
+
+            <div class="placeholder phShort" role="img" aria-label="Image placeholder for procrastination loop diagram">
+              Visual Placeholder: “The Procrastination Loop” Diagram
+              <small>Replace with a simple diagram: Trigger → Avoid → Relief → Guilt → Bigger Task</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION (Product as clear answer) -->
+    <section class="section" aria-labelledby="solution-title" id="solution">
+      <div class="wrap">
+        <div class="panel">
+          <span class="kicker">The Solution</span>
+          <h2 class="sectionTitle" id="solution-title">Meet: The Anti-Procrastination Playbook</h2>
+          <p class="sectionSub">
+            A science-based, practical guide designed to help you stop delaying important tasks and start taking action consistently—without relying on motivation.
+          </p>
+
+          <div class="grid two" style="align-items:center;">
+            <div>
+              <div class="steps" aria-label="What the playbook helps you do">
+                <div class="step">
+                  <div class="num" aria-hidden="true">A</div>
+                  <div>
+                    <h3>Start fast—even when you don’t feel like it.</h3>
+                    <p>Use “micro-start” tactics to bypass resistance and create momentum in minutes.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="num" aria-hidden="true">B</div>
+                  <div>
+                    <h3>Turn big goals into doable daily steps.</h3>
+                    <p>Break tasks into clear, tiny actions so your brain stops treating them like danger.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="num" aria-hidden="true">C</div>
+                  <div>
+                    <h3>Time-box your work (and finally finish).</h3>
+                    <p>Work in focused sprints with boundaries that prevent burnout and overthinking.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="num" aria-hidden="true">D</div>
+                  <div>
+                    <h3>Build an accountability loop you can reuse.</h3>
+                    <p>Use simple tracking + reflection to make progress automatic—even on busy weeks.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA #1 (after solution) -->
+              <div class="ctaRow" style="margin-top: 18px;">
+                <a class="cta" href="#checkout" aria-label="Get the playbook with bonus after learning the solution">
+                  Yes—Give Me the Playbook + Bonus →
+                </a>
+                <a class="ctaSecondary" href="#offer" aria-label="Jump to the offer details">
+                  See Everything Included →
+                </a>
+              </div>
+              <p class="fine">You’ll know exactly what to do next—today—not “someday.”</p>
+            </div>
+
+            <div>
+              <div class="placeholder" role="img" aria-label="Image placeholder for inside pages and workbook preview">
+                Mockup Placeholder: “Inside Pages / Worksheets”
+                <small>Replace with: content previews, checklists, step-by-step pages</small>
+              </div>
+
+              <div class="badgeRow" aria-label="Highlights badges">
+                <div class="badge"><span aria-hidden="true"></span> Practical frameworks</div>
+                <div class="badge"><span aria-hidden="true"></span> Step-by-step actions</div>
+                <div class="badge"><span aria-hidden="true"></span> Momentum in minutes</div>
+                <div class="badge"><span aria-hidden="true"></span> Repeatable system</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BONUS SECTION -->
+        <div class="section" id="bonus" style="padding-bottom: 0;">
+          <div class="panel">
+            <span class="kicker">Bonus Included</span>
+            <h2 class="sectionTitle">The 14-Day Anti-Procrastination Sprint (Step-by-Step)</h2>
+            <p class="sectionSub">
+              This guided 14-day action plan helps you apply the strategies in real life. You’ll work on one meaningful project using small daily steps,
+              time-boxing, and accountability—building a system you can reuse for future goals.
+            </p>
+
+            <div class="grid two" style="align-items:center;">
+              <div>
+                <div class="steps" aria-label="How the 14-day sprint works">
+                  <div class="step">
+                    <div class="num" aria-hidden="true">1</div>
+                    <div>
+                      <h3>Pick one project that matters.</h3>
+                      <p>Not ten projects. One. The one that will make you proud when it’s done.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="num" aria-hidden="true">2</div>
+                    <div>
+                      <h3>Daily micro-steps (10–25 minutes).</h3>
+                      <p>Time-boxed actions that build momentum without triggering overwhelm.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="num" aria-hidden="true">3</div>
+                    <div>
+                      <h3>Accountability + progress tracking.</h3>
+                      <p>Simple prompts to keep you moving—even when motivation dips.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="callout" role="note" aria-label="Bonus value note">
+                  <strong>Why this matters:</strong> Most people don’t fail because they lack knowledge—they fail because they never apply it.
+                  The Sprint makes implementation unavoidable (in a good way).
+                </div>
+              </div>
+
+              <div>
+                <div class="placeholder phShort" role="img" aria-label="Image placeholder for sprint calendar or checklist">
+                  Bonus Placeholder: “14-Day Sprint Calendar / Checklist”
+                  <small>Replace with: day-by-day plan preview, progress tracker, checklist</small>
+                </div>
+
+                <div class="urgencyBar" aria-label="Bonus urgency banner">
+                  <div class="urgencyLeft">
+                    <div class="spark" aria-hidden="true">⏳</div>
+                    <p class="urgencyText">
+                      <strong>Bonus availability:</strong> Included for new customers during this launch window. Don’t wait and miss it.
+                    </p>
+                  </div>
+                  <a class="pill" href="#checkout" aria-label="Go to checkout from bonus banner">Claim Bonus Now →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROOF (Testimonials, cases, data) -->
+    <section class="section" aria-labelledby="proof-title" id="proof">
+      <div class="wrap">
+        <div class="panel">
+          <span class="kicker">Proof It Works</span>
+          <h2 class="sectionTitle" id="proof-title">Real People. Real Momentum. Real Follow-Through.</h2>
+          <p class="sectionSub">
+            Replace the placeholders below with your actual testimonials, screenshots, or short case studies.
+            Even 3–5 strong testimonials can dramatically increase conversions.
+          </p>
+
+          <div class="testimonials" aria-label="Testimonials list">
+            <article class="tCard" aria-label="Testimonial 1">
+              <div class="tTop">
+                <div class="avatarPH" role="img" aria-label="Photo placeholder for testimonial 1">Photo<br/>Placeholder</div>
+                <div>
+                  <p class="tName">“I finally started… and didn’t stop.”</p>
+                  <p class="tMeta">Name Placeholder • Role Placeholder</p>
+                  <div class="stars" aria-label="Five star rating">★★★★★</div>
+                </div>
+              </div>
+              <p class="tQuote">
+                “The micro-start method was a game changer. I used to avoid my project for weeks. Now I can begin in under 5 minutes and keep going.”
+              </p>
+              <div class="placeholder phTiny" role="img" aria-label="Image placeholder for testimonial proof 1">
+                Proof Placeholder: “Screenshot / Result”
+              </div>
+            </article>
+
+            <article class="tCard" aria-label="Testimonial 2">
+              <div class="tTop">
+                <div class="avatarPH" role="img" aria-label="Photo placeholder for testimonial 2">Photo<br/>Placeholder</div>
+                <div>
+                  <p class="tName">“I stopped waiting to feel motivated.”</p>
+                  <p class="tMeta">Name Placeholder • Role Placeholder</p>
+                  <div class="stars" aria-label="Five star rating">★★★★★</div>
+                </div>
+              </div>
+              <p class="tQuote">
+                “Time-boxing made the work feel safe. I got more done in 14 days than I did in the previous two months—without burning out.”
+              </p>
+              <div class="placeholder phTiny" role="img" aria-label="Image placeholder for testimonial proof 2">
+                Proof Placeholder: “Before/After / Notes”
+              </div>
+            </article>
+
+            <article class="tCard" aria-label="Testimonial 3">
+              <div class="tTop">
+                <div class="avatarPH" role="img" aria-label="Photo placeholder for testimonial 3">Photo<br/>Placeholder</div>
+                <div>
+                  <p class="tName">“It gave me a system I can reuse.”</p>
+                  <p class="tMeta">Name Placeholder • Role Placeholder</p>
+                  <div class="stars" aria-label="Five star rating">★★★★★</div>
+                </div>
+              </div>
+              <p class="tQuote">
+                “I used the Sprint to finish a meaningful project. Now I repeat the same process whenever I feel stuck. It’s like a reset button.”
+              </p>
+              <div class="placeholder phTiny" role="img" aria-label="Image placeholder for testimonial proof 3">
+                Proof Placeholder: “Milestone / Deliverable”
+              </div>
+            </article>
+          </div>
+
+          <div class="grid two" style="margin-top: 18px; align-items:start;">
+            <div class="panel" style="background: rgba(0,0,0,.12);">
+              <span class="kicker">Optional Data Block</span>
+              <h3 style="margin:0 0 8px; font-size:18px; letter-spacing:-0.2px;">Add credibility boosters (simple, honest, specific)</h3>
+              <p style="margin:0; color: var(--muted); font-size: 14px;">
+                Use any one of these (only if true): completion rates, number of users, average time saved, case study outcomes, or expert references.
+                Keep it specific and believable.
+              </p>
+              <div class="placeholder phShort" role="img" aria-label="Image placeholder for data chart or case study screenshot" style="margin-top: 12px;">
+                Placeholder: “Mini Chart / Case Study Screenshot”
+                <small>Replace with: graph, KPI snapshot, or case study card</small>
+              </div>
+            </div>
+
+            <div class="guarantee" aria-label="Guarantee block">
+              <div class="seal" aria-hidden="true">✓</div>
+              <div>
+                <h3>30-Day “Try It & Decide” Guarantee</h3>
+                <p>
+                  Try the Playbook and the 14-Day Sprint for 30 days. If you don’t feel more in control of your actions and progress,
+                  you can request a refund within the guarantee window—no guilt, no hard feelings.
+                </p>
+                <p class="fine" style="margin-top: 8px;">
+                  (Add your exact refund policy details here to match your checkout platform’s terms.)
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFER (What includes, benefits, value) -->
+    <section class="section" aria-labelledby="offer-title" id="offer">
+      <div class="wrap">
+        <div class="panel">
+          <span class="kicker">The Offer</span>
+          <h2 class="sectionTitle" id="offer-title">Everything You Need to Stop Procrastinating—In One Simple Package</h2>
+          <p class="sectionSub">
+            You’re not buying “information.” You’re buying a repeatable process that makes starting easier and finishing inevitable.
+          </p>
+
+          <div class="offerGrid">
+            <div>
+              <table aria-label="What you get and perceived value">
+                <thead>
+                  <tr>
+                    <th scope="col">What You Get</th>
+                    <th scope="col">Perceived Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>The Anti-Procrastination Playbook</strong><br/><span style="color:var(--muted); font-size:13px;">Core guide with frameworks, checklists, and action prompts.</span></td>
+                    <td>$79</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bonus: 14-Day Anti-Procrastination Sprint</strong><br/><span style="color:var(--muted); font-size:13px;">Day-by-day implementation plan to build momentum fast.</span></td>
+                    <td>$49</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Time-Boxing Templates</strong><br/><span style="color:var(--muted); font-size:13px;">Simple templates to plan focused work sessions.</span></td>
+                    <td>$29</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Accountability Tracker</strong><br/><span style="color:var(--muted); font-size:13px;">Keep progress visible and consistent (even on busy days).</span></td>
+                    <td>$19</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Quick-Start Checklist</strong><br/><span style="color:var(--muted); font-size:13px;">Start in 10 minutes using the “micro-start” sequence.</span></td>
+                    <td>$17</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total Value</strong></td>
+                    <td><span style="color:#d7ffe5;">$193</span></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout" role="note" aria-label="Offer positioning callout">
+                <strong>Simple promise:</strong> You’ll stop relying on motivation and start relying on a system that works even when you’re tired.
+              </div>
+            </div>
+
+            <div>
+              <div class="placeholder phShort" role="img" aria-label="Image placeholder for offer bundle mockup">
+                Offer Bundle Mockup Placeholder
+                <small>Replace with: ebook + bonus + templates bundle image</small>
+              </div>
+
+              <div class="panel" style="margin-top: 14px; background: rgba(0,0,0,.12);">
+                <span class="kicker">Who This Is For</span>
+                <h3 style="margin:0 0 8px; font-size:18px; letter-spacing:-0.2px;">If any of these sound like you… you’ll love it:</h3>
+                <ul class="bullets" aria-label="Ideal customer bullets" style="margin: 12px 0 0;">
+                  <li>You’re capable—but your follow-through is inconsistent.</li>
+                  <li>You feel stuck on a project that matters to your future.</li>
+                  <li>You overthink and want a clear next step.</li>
+                  <li>You want momentum without burnout or pressure.</li>
+                  <li>You’re done making promises you can’t keep.</li>
+                  <li>You want a system you can reuse for any goal.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA #2 (after offer) -->
+          <div class="ctaRow" style="margin-top: 18px;">
+            <a class="cta" href="#checkout" aria-label="Get the playbook with bonus after seeing the offer">
+              Get Instant Access + Bonus →
+            </a>
+            <a class="ctaSecondary" href="#faq" aria-label="Jump to frequently asked questions">
+              Read FAQ →
+            </a>
+          </div>
+
+          <p class="fine">
+            You’ll receive immediate access after purchase. Read it on desktop, tablet, or phone. Start today.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- URGENCY / SCARCITY -->
+    <section class="section" aria-labelledby="urgency-title">
+      <div class="wrap">
+        <div class="panel">
+          <span class="kicker">Urgency & Scarcity</span>
+          <h2 class="sectionTitle" id="urgency-title">Why You Should Act Now (Not “Later”)</h2>
+          <p class="sectionSub">
+            The biggest trap of procrastination is that it makes “later” feel safe. But later turns into weeks… and weeks turn into months.
+            Here’s a reason to interrupt the cycle today:
+          </p>
+
+          <div class="urgencyBar" aria-label="Urgency bar with deadline and bonus limitation">
+            <div class="urgencyLeft">
+              <div class="spark" aria-hidden="true">🔥</div>
+              <p class="urgencyText">
+                <strong>Bonus window:</strong> The 14-Day Sprint is included for a limited time for new customers.
+                When this window closes, the bonus may be removed or sold separately.
+              </p>
+            </div>
+            <a class="pill" href="#checkout" aria-label="Claim the limited time bonus now">Claim Bonus →</a>
+          </div>
+
+          <div class="grid two" style="margin-top: 16px;">
+            <div class="panel" style="background: rgba(0,0,0,.12);">
+              <h3 style="margin:0 0 8px; font-size:18px; letter-spacing:-0.2px;">The real reason people don’t change</h3>
+              <p style="margin:0; color:var(--muted); font-size:14px;">
+                They wait for a perfect mood. A perfect time. A perfect plan. This Playbook is built to work without perfection.
+              </p>
+              <div class="dangerBox" style="margin-top: 12px;">
+                <strong>Reminder:</strong> If you don’t decide what “later” means, your brain will pick a date… and it’s usually “never.”
+              </div>
+            </div>
+
+            <div class="panel" style="background: rgba(0,0,0,.12);">
+              <h3 style="margin:0 0 8px; font-size:18px; letter-spacing:-0.2px;">Start with a small win today</h3>
+              <p style="margin:0; color:var(--muted); font-size:14px;">
+                A single focused sprint can shift your identity from “I procrastinate” to “I follow through.”
+              </p>
+              <ul class="bullets" aria-label="Benefits of acting now" style="margin: 12px 0 0;">
+                <li>Less mental clutter and background stress.</li>
+                <li>More momentum and self-trust.</li>
+                <li>Higher quality work (without rushing).</li>
+                <li>A repeatable system you can reuse.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / CHECKOUT -->
+    <section class="section" aria-labelledby="checkout-title" id="checkout">
+      <div class="wrap">
+        <div class="panel">
+          <span class="kicker">Ready?</span>
+          <h2 class="sectionTitle" id="checkout-title">Get The Anti-Procrastination Playbook + the 14-Day Sprint</h2>
+          <p class="sectionSub">
+            Click the button below to get instant access. Then pick one meaningful project and start the Sprint today.
+          </p>
+
+          <div class="grid two" style="align-items:center;">
+            <div>
+              <div class="panel" style="background: rgba(0,0,0,.12);">
+                <h3 style="margin:0 0 10px; font-size:18px; letter-spacing:-0.2px;">What happens after you buy</h3>
+                <div class="steps" aria-label="Post purchase steps">
+                  <div class="step">
+                    <div class="num" aria-hidden="true">1</div>
+                    <div>
+                      <h3>Instant access delivered</h3>
+                      <p>Download or open the Playbook and Sprint materials immediately.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="num" aria-hidden="true">2</div>
+                    <div>
+                      <h3>Pick your project</h3>
+                      <p>Choose one meaningful goal you’ve been delaying (work, study, business, health, creative).</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="num" aria-hidden="true">3</div>
+                    <div>
+                      <h3>Start Day 1 (10–25 minutes)</h3>
+                      <p>You’ll use time-boxing and micro-steps to build momentum quickly.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ctaRow" style="margin-top: 16px;">
+                <a class="cta" href="#purchase-link" aria-label="Purchase now button">
+                  Buy Now & Start Today →
+                </a>
+                <a class="ctaSecondary" href="#faq" aria-label="Read FAQs before buying">
+                  Still Have Questions? →
+                </a>
+              </div>
+              <p class="fine">Replace the purchase link anchor (#purchase-link) with your checkout URL.</p>
+            </div>
+
+            <div>
+              <div class="placeholder" role="img" aria-label="Image placeholder for checkout trust badges or payment icons">
+                Placeholder: “Trust Badges / Payment Icons”
+                <small>Replace with: secure checkout badge, payment icons, platform logo</small>
+              </div>
+
+              <div class="guarantee" style="margin-top: 14px;" aria-label="Guarantee repeated near checkout">
+                <div class="seal" aria-hidden="true">✓</div>
+                <div>
+                  <h3>30-Day Guarantee</h3>
+                  <p>
+                    Try it. Use it. Decide with confidence.
+                    If you’re not satisfied within 30 days, request a refund according to the guarantee policy.
+                  </p>
+                </div>
+              </div>
+
+              <div class="urgencyBar" aria-label="Urgency reminder near checkout">
+                <div class="urgencyLeft">
+                  <div class="spark" aria-hidden="true">⏱️</div>
+                  <p class="urgencyText">
+                    <strong>Act now:</strong> Bonus access is limited to the current offer window.
+                    Don’t risk missing the Sprint.
+                  </p>
+                </div>
+                <a class="pill" href="#purchase-link" aria-label="Go to purchase link">Go to Checkout →</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="purchase-link" class="sr-only" aria-hidden="true">Purchase link placeholder anchor</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" aria-labelledby="faq-title" id="faq">
+      <div class="wrap">
+        <div class="panel">
+          <span class="kicker">FAQ</span>
+          <h2 class="sectionTitle" id="faq-title">Frequently Asked Questions</h2>
+          <p class="sectionSub">
+            These answers are designed to remove friction and help you make a confident decision.
+          </p>
+
+          <div class="faq" aria-label="FAQ accordion">
+            <details>
+              <summary>Is this just “motivation tips” or something practical?</summary>
+              <p>
+                It’s practical. The Playbook focuses on behavior, environment, time-boxing, and micro-steps—so you can act even when motivation is low.
+                You’ll get frameworks and prompts you can apply the same day you start.
+              </p>
+            </details>
+
+            <details>
+              <summary>How much time do I need each day?</summary>
+              <p>
+                Most actions are time-boxed (often 10–25 minutes). The goal is consistency, not intensity.
+                You’re building momentum with small wins that compound.
+              </p>
+            </details>
+
+            <details>
+              <summary>What if I’ve procrastinated for years?</summary>
+              <p>
+                That’s exactly why a system matters. The Playbook helps you break the loop that keeps restarting.
+                You’ll learn how to reduce resistance and make “starting” feel safe again.
+              </p>
+            </details>
+
+            <details>
+              <summary>Is this for students, professionals, or entrepreneurs?</summary>
+              <p>
+                Yes. The system works for any meaningful task: studying, content creation, business projects, career goals, fitness habits, or personal projects.
+                You choose one project and apply the same method.
+              </p>
+            </details>
+
+            <details>
+              <summary>What’s the difference between the Playbook and the 14-Day Sprint?</summary>
+              <p>
+                The Playbook explains the strategies and gives you the tools. The Sprint is the step-by-step implementation plan that helps you apply them in real life.
+                Many people know what to do—this makes you do it.
+              </p>
+            </details>
+
+            <details>
+              <summary>How do I access the materials after purchase?</summary>
+              <p>
+                You’ll receive instructions for instant access via your checkout platform.
+                Download the files or open them on your preferred device (desktop, tablet, or phone).
+              </p>
+            </details>
+
+            <details>
+              <summary>What if it’s not for me?</summary>
+              <p>
+                You’re covered by the 30-day guarantee described above. Try it, use it, and decide with confidence within the guarantee window.
+                (Update the exact terms to match your platform’s refund policy.)
+              </p>
+            </details>
+          </div>
+
+          <!-- Final CTA #3 (end) -->
+          <div class="ctaRow" style="margin-top: 18px;">
+            <a class="cta" href="#purchase-link" aria-label="Final call to action to buy now">
+              Stop Delaying—Get Instant Access →
+            </a>
+            <a class="ctaSecondary" href="#solution" aria-label="Go back to solution section">
+              Review How It Works →
+            </a>
+          </div>
+          <p class="fine">
+            Your future self isn’t asking for perfection. It’s asking for the first step.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footerGrid">
+        <div>
+          <strong style="color: rgba(255,255,255,.82);">The Anti-Procrastination Playbook</strong><br/>
+          <span>
+            Educational content only. Not medical or mental health treatment. Results vary by individual effort and consistency.
+          </span>
+        </div>
+        <div class="miniLinks" aria-label="Footer links">
+          <a href="#offer" aria-label="Footer link to offer section">Offer</a>
+          <a href="#proof" aria-label="Footer link to proof section">Proof</a>
+          <a href="#faq" aria-label="Footer link to FAQ section">FAQ</a>
+          <a href="#checkout" aria-label="Footer link to checkout section">Checkout</a>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; color: rgba(255,255,255,.55);">
+        © <span id="year">2026</span> All rights reserved. Replace with your brand/company name.
+        <span aria-hidden="true"> • </span>
+        <span>Support: replace-with-support-email@yourdomain.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Basic, non-invasive enhancement: auto-set year.
+    (function(){
+      var y = document.getElementById('year');
+      if(y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
